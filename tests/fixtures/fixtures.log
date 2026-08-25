@@ -1,0 +1,11 @@
+127.0.0.1 - - [01/Jan/2021:00:00:00 +0000] "GET /a HTTP/1.1" 200 100
+127.0.0.1 - - [31/Dec/2020:23:59:59 +0000] "GET /before HTTP/1.1" 200 100
+127.0.0.1 - - [01/Jan/2021:00:00:01 +0000] "GET /just-in HTTP/1.1" 404 100
+127.0.0.1 - - [01/Jan/2021:11:59:59 +0000] "GET /in-until HTTP/1.1" 500 100
+127.0.0.1 - - [01/Jan/2021:12:00:00 +0000] "GET /at-until HTTP/1.1" 200 100
+127.0.0.1 - - [01/Jan/2021:12:00:01 +0000] "GET /after-until HTTP/1.1" 200 100
+127.0.0.1 - - [01/Jan/2021:01:00:00 +0100] "GET /same-instant-as-since HTTP/1.1" 200 100
+127.0.0.1 - - [31/Dec/2020:16:00:00 -0800] "GET /also-midnight-utc HTTP/1.1" 200 100
+127.0.0.1 - - [01/Jan/2021:05:30:00 +0530] "GET /kolkata-midnight-utc HTTP/1.1" 200 100
+badmonthline - - [01/Xxx/2021:00:00:00 +0000] "GET /bad HTTP/1.1" 200 100
+this line is completely malformed

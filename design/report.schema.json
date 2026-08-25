@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loganalyze.example/report.schema.json",
+  "title": "loganalyze JSON report",
+  "description": "Stable, versioned JSON document produced by `loganalyze --format json`. Reflects only the in-window valid entries (plus the total malformed-line count). Ambiguity resolutions: ascending-path tie-break, `--top 0` => empty top_paths, class_counts always carries all five 1xx..5xx keys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "total",
+    "malformed",
+    "error_rate",
+    "top_paths",
+    "status_counts",
+    "class_counts"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this document shape. Bumped on incompatible schema changes.",
+      "type": "string",
+      "const": "1.0"
+    },
+    "total": {
+      "description": "Count of valid entries inside the [since, until] window.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "malformed": {
+      "description": "Count of non-blank, non-matching lines (blank lines are never counted).",
+      "type": "integer",
+      "minimum": 0
+    },
+    "error_rate": {
+      "description": "errors / total (status >= 400 over in-window entries); 0.0 when total == 0.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "top_paths": {
+      "description": "Up to --top N most frequent paths, count descending, ascending-path tie-break. Empty when --top 0 or no in-window entries.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "count"],
+        "properties": {
+          "path": {
+            "description": "Request path (verbatim, begins with '/').",
+            "type": "string"
+          },
+          "count": {
+            "description": "Number of in-window requests for this path.",
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "status_counts": {
+      "description": "Exact HTTP status code -> in-window count. Keys are the status code as a string.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[1-5][0-9][0-9]$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "class_counts": {
+      "description": "1xx..5xx status-class rollup. Always contains exactly these five keys, including zero counts.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["1xx", "2xx", "3xx", "4xx", "5xx"],
+      "properties": {
+        "1xx": { "type": "integer", "minimum": 0 },
+        "2xx": { "type": "integer", "minimum": 0 },
+        "3xx": { "type": "integer", "minimum": 0 },
+        "4xx": { "type": "integer", "minimum": 0 },
+        "5xx": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

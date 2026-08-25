@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loganalyze"
+version = "1.0.0"
+description = "Access-log analyzer CLI (standard-library only)."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+loganalyze = "loganalyze.cli:main"
+
+[tool.setuptools]
+packages = ["loganalyze"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["loganalyze"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
